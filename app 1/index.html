@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#18a858">
+  <title>Kickoff - Bong da moi ngay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=display" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#" aria-label="Kickoff trang chu">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l5.9 2.1 1.7 5.7-3 5.2-4.6 2.7-4.6-2.7-3-5.2 1.7-5.7L12 2.5z"/><circle cx="12" cy="11" r="3.2"/></svg>
+      </span>
+      <span>KICKOFF</span>
+    </a>
+
+    <nav class="main-nav" aria-label="Dieu huong chinh">
+      <button class="nav-item active" data-view="home">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5v9a1.5 1.5 0 01-1.5 1.5h-15A1.5 1.5 0 013 19.5v-9z"/><path d="M9 21v-7h6v7"/></svg>
+        <span>Trang chu</span>
+      </button>
+      <button class="nav-item" data-view="live">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>
+        <span>Dang dien ra</span>
+        <b class="live-count">4</b>
+      </button>
+      <button class="nav-item" data-view="schedule">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+        <span>Lich thi dau</span>
+      </button>
+      <button class="nav-item" data-view="standings">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10h4v10M10 20V4h4v16M15 20v-7h4v7M3 20h18"/></svg>
+        <span>Bang xep hang</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-section">
+      <p>Giai dau</p>
+      <button class="league-item">
+        <span class="league-logo england">PL</span>
+        <span>Premier League</span>
+      </button>
+      <button class="league-item">
+        <span class="league-logo spain">LL</span>
+        <span>La Liga</span>
+      </button>
+      <button class="league-item">
+        <span class="league-logo italy">SA</span>
+        <span>Serie A</span>
+      </button>
+      <button class="league-item">
+        <span class="league-logo germany">BL</span>
+        <span>Bundesliga</span>
+      </button>
+    </div>
+
+    <button class="profile">
+      <span class="avatar">NP</span>
+      <span class="profile-copy">
+        <strong>Nguyen Phong</strong>
+        <small>Premium member</small>
+      </span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+    </button>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <label class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg>
+        <input id="searchInput" type="search" placeholder="Tim doi bong, giai dau..." autocomplete="off">
+        <kbd>/</kbd>
+      </label>
+      <div class="top-actions">
+        <button class="icon-button" id="themeToggle" aria-label="Chuyen che do sang toi">
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.5A8 8 0 018.5 4a8.5 8.5 0 1011.5 11.5z"/></svg>
+        </button>
+        <button class="icon-button notification" aria-label="Thong bao">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 00-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+          <span></span>
+        </button>
+      </div>
+    </header>
+
+    <section class="content">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow" id="selectedDate">Dang tai lich thi dau...</p>
+          <h1><span id="viewTitle">Chao buoi sang</span>, Phong</h1>
+        </div>
+        <div class="date-switcher">
+          <button id="previousDate" aria-label="Ngay truoc">
+            <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <span id="dateLabel">Hom nay</span>
+          <button id="nextDate" aria-label="Ngay sau">
+            <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <section class="hero-card" id="liveMatch">
+        <div class="hero-top">
+          <div class="match-meta">
+            <span class="live-pill"><i></i> TRUC Tiep</span>
+            <span>Premier League</span>
+          </div>
+          <button class="follow-button" aria-label="Theo doi tran dau">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21l-1.45-1.32C5.4 15 2 11.95 2 8.1A5.1 5.1 0 017.1 3c1.74 0 3.41.81 4.9 2.09A6.7 6.7 0 0116.9 3 5.1 5.1 0 0122 8.1c0 3.85-3.4 6.9-8.55 11.58L12 21z"/></svg>
+          </button>
+        </div>
+        <div class="scoreboard">
+          <div class="team team-left">
+            <div class="team-badge arsenal">A</div>
+            <strong>Arsenal</strong>
+          </div>
+          <div class="score-center">
+            <div class="score"><span>2</span><b>-</b><span>1</span></div>
+            <small>67'</small>
+          </div>
+          <div class="team team-right">
+            <div class="team-badge chelsea">C</div>
+            <strong>Chelsea</strong>
+          </div>
+        </div>
+        <div class="match-events">
+          <span><i class="goal-dot"></i> Saka 23'</span>
+          <span>Palmer 41'</span>
+          <span><i class="goal-dot"></i> Havertz 58'</span>
+        </div>
+        <button class="watch-button" id="watchButton">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7l8 5-8 5V7z"/></svg>
+          Xem truc tiep
+        </button>
+      </section>
+
+      <section class="matches-section">
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-tab="all">Tat ca</button>
+          <button class="tab" data-tab="live"><i></i>Dang dien ra</button>
+          <button class="tab" data-tab="upcoming">Sap toi</button>
+          <button class="tab" data-tab="finished">Da ket thuc</button>
+        </div>
+
+        <div class="match-list" id="matchList">
+          <div class="loading-state">Dang tai tran dau tu ESPN...</div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <dialog class="match-dialog" id="matchDialog">
+    <div class="dialog-header">
+      <div>
+        <p id="dialogLeague"></p>
+        <h2 id="dialogTitle"></h2>
+      </div>
+      <button id="closeDialog" aria-label="Dong">x</button>
+    </div>
+    <div class="dialog-score" id="dialogScore"></div>
+    <div class="dialog-details" id="dialogDetails"></div>
+    <a class="dialog-watch" id="dialogWatch" href="#" target="_blank" rel="noopener noreferrer">
+      Mo trang tran dau chinh thuc
+    </a>
+  </dialog>
+
+  <div class="toast" id="toast" role="status">
+    <span class="toast-dot"></span>
+    <span id="toastText">Da them vao tran theo doi</span>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
