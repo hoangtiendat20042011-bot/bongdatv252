@@ -190,7 +190,7 @@ function renderHero(match) {
     match.status === "finished" ? "Xem ket qua" : match.status === "live" ? "Xem chi tiet" : "Xem lich dau";
 }
 
-function openMatch(matchId) {
+async function openMatch(matchId) {
   const match = matches.find((item) => item.id === matchId);
   if (!match) return;
 
@@ -205,9 +205,48 @@ function openMatch(matchId) {
     `<span>Thoi gian: ${escapeHtml(match.status === "upcoming" ? formatMatchTime(match.date) : match.detail || match.clock)}</span>` +
     `<span>San dau: ${escapeHtml(match.venue || "Dang cap nhat")}</span>` +
     `<span>Kenh quoc te: ${escapeHtml(match.broadcasts || "Chua co thong tin kenh o khu vuc nay")}</span>`;
+  const officialVideo = document.getElementById("officialVideo");
+  officialVideo.hidden = true;
   document.getElementById("dialogWatch").href = match.link;
   document.getElementById("dialogWatch").textContent =
-    match.status === "upcoming" ? "Xem lich va thong tin tran dau" : "Xem chi tiet va video tran dau";
+    match.status === "live"
+      ? "Xem tai kenh phat hanh chinh thuc"
+      : match.status === "upcoming"
+        ? "Xem lich va thong tin tran dau"
+        : "Xem highlight chinh thuc";
+
+  try {
+    const response = await fetch(
+      `https://site.api.espn.com/apis/site/v2/sports/soccer/${match.league.id}/summary?event=${encodeURIComponent(match.id)}`
+    );
+    if (response.ok) {
+      const summary = await response.json();
+      const videos = summary.videos || [];
+      const officialVideoItem = videos.find((video) =>
+        video.links?.web?.href || video.links?.mobile?.href
+      );
+
+      if (officialVideoItem) {
+        const link =
+          officialVideoItem.links?.web?.href ||
+          officialVideoItem.links?.mobile?.href ||
+          match.link;
+        document.getElementById("officialVideoLink").href = link;
+        document.getElementById("officialVideoTitle").textContent =
+          officialVideoItem.headline || "Video chinh thuc";
+        officialVideo.hidden = false;
+      }
+    }
+  } catch (error) {
+    // The match summary remains available even when official video metadata is unavailable.
+  }
+
+  if (!match.broadcasts) {
+    document.getElementById("dialogDetails").insertAdjacentHTML(
+      "beforeend",
+      "<span>Luu y: luong truc tiep phu thuoc quyen phat o tung quoc gia.</span>"
+    );
+  }
   matchDialog.showModal();
 }
 
